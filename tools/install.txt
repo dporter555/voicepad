@@ -1,0 +1,19 @@
+VOICEPAD READER: reads any web page out loud
+
+Works in Google Chrome, Microsoft Edge, Brave and other Chrome-based browsers on a computer.
+
+INSTALL (one time, about a minute)
+1. Keep this voicepad-extension folder somewhere it won't be deleted, like your Documents folder.
+2. In Chrome, go to  chrome://extensions   (in Edge:  edge://extensions)
+3. Turn on "Developer mode" (top right in Chrome, left side in Edge).
+4. Click "Load unpacked" and choose this voicepad-extension folder.
+5. Click the puzzle-piece icon in the toolbar and pin Voicepad Reader.
+
+USE IT
+- On any article, click the Voicepad button (or press Alt+Shift+R).
+- Click any word to jump there. Click the button again to pause and resume. Esc closes it.
+- To read just part of a page, highlight it, right-click and choose "Read selection aloud".
+- The bookmark-plus button in the player saves the page to your Voicepad library.
+- On a PDF, click the button and it opens in the Voicepad app.
+
+Full instructions: https://dporter555.github.io/voicepad/extension.html

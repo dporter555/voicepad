@@ -1,0 +1,32 @@
+{
+  "name": "Voicepad",
+  "short_name": "Voicepad",
+  "description": "Listen to anything. Reads text, PDFs, Word files and photos out loud, and types what you say.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef0f4",
+  "theme_color": "#2b4bdb",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        { "name": "files", "accept": ["application/pdf", ".pdf", "image/*", "text/plain", ".txt", "text/html", ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"] }
+      ]
+    }
+  },
+  "file_handlers": [
+    { "action": "./", "accept": { "application/pdf": [".pdf"], "text/plain": [".txt"] } }
+  ]
+}
