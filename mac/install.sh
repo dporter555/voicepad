@@ -93,8 +93,11 @@ rm -f "$TEST"
 #    If anything here fails, dictation still works with basic clean-up.
 AI_MODEL=""
 AI_NAME="gemma3:4b"
-step "Installing the writing helper AI (about 3.5 GB, takes a while)…"
-if brew install ollama; then
+MEM_GB=$(( $(sysctl -n hw.memsize 2>/dev/null || echo 0) / 1073741824 ))
+if [ "$MEM_GB" -lt 16 ]; then
+  step "Skipping the writing helper AI: it needs 16 GB of memory and this Mac has ${MEM_GB} GB."
+  echo "Dictation still works, with basic clean-up (takes out um/uh, \"scratch that\", \"new paragraph\")."
+elif step "Installing the writing helper AI (about 3.5 GB, takes a while)…" && brew install ollama; then
   brew services restart ollama >/dev/null 2>&1 || brew services start ollama >/dev/null 2>&1 || true
   for _ in $(seq 1 30); do
     curl -fs http://127.0.0.1:11434/api/version >/dev/null 2>&1 && break
