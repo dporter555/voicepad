@@ -19,7 +19,7 @@
 <div class="col">
   <a class="back" href="./">← Back to Voicepad</a>
   <h1>Voicepad <span>Dictate for Mac</span></h1>
-  <p class="lede">Hold a key, talk, and let go. Your words are typed wherever your cursor is: email, Word, Messages, Slack, anywhere. Speech is turned into text on your Mac, so nothing is sent online.</p>
+  <p class="lede">Hold a key, talk, and let go. Your words are typed wherever your cursor is: email, Word, Messages, Slack, anywhere. It takes out the "ums", fixes mistakes you correct out loud, and can make your writing sound professional. Everything runs on your Mac, so nothing is sent online.</p>
 
   <div class="card">
     <h2>Step 1: Copy this</h2>
@@ -31,7 +31,7 @@
     <li><span>Open <b>Terminal</b>: press <b class="ui">⌘ Command + Space</b>, type <b>Terminal</b>, press <b class="ui">Return</b>.</span></li>
     <li><span>Click in the Terminal window, press <b class="ui">⌘ Command + V</b> to paste, then press <b class="ui">Return</b>.</span></li>
     <li><span>If it asks for your <b>password</b>, type your Mac login password and press <b class="ui">Return</b>. <b>You won't see it as you type. That's normal.</b> If it says "Press RETURN", press Return.</span></li>
-    <li><span>Wait about 10 minutes while it installs. It's done when you see <b>"Voicepad Dictate is installed!"</b></span></li>
+    <li><span>Wait about 20 minutes while it installs (it downloads about 4 GB). It's done when you see <b>"Voicepad Dictate is installed!"</b></span></li>
     <li><span>A pop-up asks about <b>Accessibility</b>. Click <b class="ui">Open System Settings</b> and turn on <b>Hammerspoon</b>. Then click the 🔨 hammer icon at the top of your screen and choose <b class="ui">Reload Config</b>.</span></li>
     <li><span>When it asks about the <b>Microphone</b>, click <b class="ui">Allow</b>.</span></li>
     <li class="use"><span><b>To use it:</b> click into any text box, <b>hold the Right Option key</b> (right of the space bar), talk, and let go.</span></li>
@@ -42,8 +42,30 @@
     <ul class="tips">
       <li>While you hold the key you'll see <b>"Listening…"</b>. When you let go it says <b>"Writing…"</b>, then your words appear.</li>
       <li>Punctuation and capitals are added for you. Just talk normally.</li>
+      <li><b>Fix a mistake as you talk:</b> say "Friday, no wait, Monday" and it writes just "Monday".</li>
+      <li><b>Say "scratch that"</b> to remove the sentence you just said. Said on its own, it removes your last dictation.</li>
+      <li>Say <b>"new line"</b> or <b>"new paragraph"</b> to start a new line.</li>
       <li>Click the <b>🎙</b> icon in the menu bar at the top of the screen to <b>change the key</b>, pause dictation, or switch to another language.</li>
       <li>It starts by itself when you turn on your Mac.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Writing style</h2>
+    <p>Click the <b>🎙</b> icon in the menu bar and pick one:</p>
+    <ul class="tips">
+      <li><b>Exact words:</b> types exactly what you said.</li>
+      <li><b>Clean</b> (the default): takes out um, uh, "like", "you know", repeated words and anything you corrected. Otherwise keeps your words.</li>
+      <li><b>Professional:</b> also turns casual wording into polished, work-ready writing. It won't add greetings or sign-offs you didn't say.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Change text by telling it</h2>
+    <ul class="tips">
+      <li><b>Highlight</b> some text, <b>hold the Right Command key</b> (right of the space bar), say what to change, and let go.</li>
+      <li>For example: "make this more professional", "take out the last sentence", "change Tuesday to Thursday", "make it shorter".</li>
+      <li>The highlighted text is replaced with the new version. Press <b class="ui">⌘ Command + Z</b> to undo it.</li>
     </ul>
   </div>
 
@@ -53,16 +75,17 @@
       <li><b>Nothing happens when I hold the key:</b> open <b class="ui path">System Settings → Privacy &amp; Security → Accessibility</b>, turn Hammerspoon off and on again, then choose <b class="ui">Reload Config</b> from the 🔨 menu.</li>
       <li><b>"Couldn't use the microphone":</b> open <b class="ui path">System Settings → Privacy &amp; Security → Microphone</b> and turn on Hammerspoon.</li>
       <li><b>Using the fn / Globe key:</b> first set <b class="ui path">System Settings → Keyboard → "Press 🌐 key to"</b> to <b>Do Nothing</b>.</li>
+      <li><b>The first try after starting your Mac is slow:</b> the writing helper takes a few seconds to wake up. After that it's quick.</li>
       <li>Running the install command again is safe. It fixes most problems.</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>Removing it</h2>
-    <p>Quit Hammerspoon from the 🔨 menu and drag <b>Hammerspoon</b> from Applications to the Trash.</p>
+    <p>Quit Hammerspoon from the 🔨 menu and drag <b>Hammerspoon</b> from Applications to the Trash. To also remove the writing helper, paste this into Terminal: <code class="cmd">brew services stop ollama; brew uninstall ollama; rm -rf ~/.ollama ~/.voicepad</code></p>
   </div>
 
-  <p class="small">It uses free, open-source tools: Homebrew, Hammerspoon, SoX and whisper.cpp. Voicepad Dictate doesn't collect or send anything.</p>
+  <p class="small">It uses free, open-source tools: Homebrew, Hammerspoon, SoX, whisper.cpp and Ollama with Google's Gemma 3 model. Voicepad Dictate doesn't collect or send anything.</p>
 </div>
 <script>
   document.getElementById("copy").addEventListener("click", async (e) => {

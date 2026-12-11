@@ -89,18 +89,38 @@ else
 fi
 rm -f "$TEST"
 
-# 6. The dictation script
+# 6. On-device AI that takes out "um"s, fixes mistakes and edits text when you ask.
+#    If anything here fails, dictation still works with basic clean-up.
+AI_MODEL=""
+AI_NAME="gemma3:4b"
+step "Installing the writing helper AI (about 3.5 GB, takes a while)…"
+if brew install ollama; then
+  brew services restart ollama >/dev/null 2>&1 || brew services start ollama >/dev/null 2>&1 || true
+  for _ in $(seq 1 30); do
+    curl -fs http://127.0.0.1:11434/api/version >/dev/null 2>&1 && break
+    sleep 1
+  done
+  if "$BREW_BIN/ollama" pull "$AI_NAME"; then
+    if curl -fs http://127.0.0.1:11434/api/chat -d '{"model":"'"$AI_NAME"'","stream":false,"keep_alive":"30m","messages":[{"role":"user","content":"Say OK"}]}' | grep -q '"content"'; then
+      AI_MODEL="$AI_NAME"
+      echo "Writing helper: on"
+    fi
+  fi
+fi
+[ -n "$AI_MODEL" ] || echo "Writing helper: not available (dictation still works, with basic clean-up)"
+
+# 7. The dictation script
 step "Setting up the hold-to-talk key…"
 mkdir -p "$HOME/.hammerspoon"
 curl -fsSL "$SITE/voicepad.lua" -o "$HOME/.hammerspoon/voicepad.lua.part"
-sed -e "s|__REC__|$REC|" -e "s|__WHISPER__|$WHISPER|" -e "s|__MODEL__|$MODEL|" -e "s|__MULTI__|$MULTI|" -e "s|__VAD__|$VAD|" \
+sed -e "s|__REC__|$REC|" -e "s|__WHISPER__|$WHISPER|" -e "s|__MODEL__|$MODEL|" -e "s|__MULTI__|$MULTI|" -e "s|__VAD__|$VAD|" -e "s|__AI_MODEL__|$AI_MODEL|" \
   "$HOME/.hammerspoon/voicepad.lua.part" > "$HOME/.hammerspoon/voicepad.lua"
 rm -f "$HOME/.hammerspoon/voicepad.lua.part"
 INIT="$HOME/.hammerspoon/init.lua"
 touch "$INIT"
 grep -q 'require("voicepad")' "$INIT" || printf '\nvoicepad = require("voicepad")\n' >> "$INIT"
 
-# 7. Start it
+# 8. Start it
 killall Hammerspoon >/dev/null 2>&1 || true
 sleep 1
 open -a Hammerspoon
@@ -112,12 +132,17 @@ cat <<'DONE'
 
   Last step: macOS will ask you to allow Hammerspoon.
    • Accessibility: click "Open System Settings", turn ON
-     Hammerspoon, then quit and reopen Hammerspoon.
+     Hammerspoon, then click the hammer icon at the top of
+     the screen and choose "Reload Config".
    • Microphone: click "Allow".
 
-  Then: click into any text box, HOLD the Right Option key,
-  talk, and let go. Your words appear where the cursor is.
+  TALK: click into any text box, HOLD Right Option, talk,
+  and let go. Your words appear where the cursor is.
 
-  The 🎙 icon in the menu bar lets you change the key.
+  EDIT: highlight some text, HOLD Right Command, say what
+  to change ("make this more professional"), and let go.
+
+  The 🎙 icon in the menu bar lets you pick the writing
+  style (Exact, Clean or Professional) and change keys.
 ==========================================================
 DONE
