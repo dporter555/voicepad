@@ -37,8 +37,12 @@ if [ ! -d "/Applications/Hammerspoon.app" ]; then
   brew install --cask hammerspoon
 fi
 
-REC="$(brew --prefix)/bin/rec"
-WHISPER="$(command -v whisper-cli || command -v whisper-cpp || true)"
+BREW_BIN="$(brew --prefix)/bin"
+REC="$BREW_BIN/rec"
+WHISPER=""
+for w in "$BREW_BIN/whisper-cli" "$BREW_BIN/whisper-cpp" "$(command -v whisper-cli || true)"; do
+  if [ -n "$w" ] && [ -x "$w" ]; then WHISPER="$w"; break; fi
+done
 [ -x "$REC" ] || fail "the recorder (sox) is missing."
 [ -n "$WHISPER" ] || fail "the speech engine (whisper-cpp) is missing."
 
@@ -62,18 +66,34 @@ if [ ! -s "$MULTI" ]; then
   fi
 fi
 
-# 5. Warm up the speech engine once so the first real try is fast.
+# Speech detector: stops silence or background noise being typed as words.
+VAD="$DATA/ggml-silero-v5.1.2.bin"
+if [ ! -s "$VAD" ]; then
+  if curl -fsL -o "$VAD.part" "https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v5.1.2.bin"; then
+    mv "$VAD.part" "$VAD"
+  else
+    rm -f "$VAD.part"
+  fi
+fi
+
+# 5. Check the speech engine (this also makes the first real try faster).
 step "Checking the speech engine…"
 TEST="$DATA/test.wav"
-"$(brew --prefix)/bin/sox" -n -r 16000 -c 1 -b 16 "$TEST" trim 0 1
-"$WHISPER" -m "$MODEL" -f "$TEST" -nt -np >/dev/null 2>&1 || fail "the speech engine didn't run."
+"$BREW_BIN/sox" -n -r 16000 -c 1 -b 16 "$TEST" trim 0 1
+"$WHISPER" -m "$MODEL" -f "$TEST" -l en -nt -np -sns >/dev/null 2>&1 || fail "the speech engine didn't run."
+if [ -s "$VAD" ] && "$WHISPER" -m "$MODEL" -f "$TEST" -l en -nt -np -sns --vad -vm "$VAD" >/dev/null 2>&1; then
+  echo "Speech detector: on"
+else
+  VAD=""
+  echo "Speech detector: not available (that's OK)"
+fi
 rm -f "$TEST"
 
 # 6. The dictation script
 step "Setting up the hold-to-talk key…"
 mkdir -p "$HOME/.hammerspoon"
 curl -fsSL "$SITE/voicepad.lua" -o "$HOME/.hammerspoon/voicepad.lua.part"
-sed -e "s|__REC__|$REC|" -e "s|__WHISPER__|$WHISPER|" -e "s|__MODEL__|$MODEL|" -e "s|__MULTI__|$MULTI|" \
+sed -e "s|__REC__|$REC|" -e "s|__WHISPER__|$WHISPER|" -e "s|__MODEL__|$MODEL|" -e "s|__MULTI__|$MULTI|" -e "s|__VAD__|$VAD|" \
   "$HOME/.hammerspoon/voicepad.lua.part" > "$HOME/.hammerspoon/voicepad.lua"
 rm -f "$HOME/.hammerspoon/voicepad.lua.part"
 INIT="$HOME/.hammerspoon/init.lua"

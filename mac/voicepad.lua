@@ -10,6 +10,7 @@ local REC = "__REC__"          -- sox "rec" (records the microphone)
 local WHISPER = "__WHISPER__"  -- whisper.cpp command line
 local MODEL = "__MODEL__"      -- English speech model
 local MULTI = "__MULTI__"      -- any-language speech model
+local VAD = "__VAD__"          -- speech detector model ("" if not supported)
 local HELP = "https://dporter555.github.io/voicepad/mac.html"
 
 local KEYS = {
@@ -67,6 +68,11 @@ local function clean(out)
   end)
   text = text:gsub("%*[^%*]*%*", " ")   -- *coughs*
   text = text:gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+  if VAD == "" then
+    local bare = text:lower():gsub("[%p%s]", "")
+    local PHANTOM = { you = true, thankyou = true, thanksforwatching = true, thankyouforwatching = true, bye = true }
+    if PHANTOM[bare] then return "" end
+  end
   return text
 end
 
@@ -88,6 +94,10 @@ local function transcribe()
   local lang = setting("lang", "en")
   local model = MODEL
   if lang ~= "en" and hs.fs.attributes(MULTI) then model = MULTI end
+  local args = { "-m", model, "-f", WAV, "-l", lang, "-nt", "-np", "-sns" }
+  if VAD ~= "" and hs.fs.attributes(VAD) then
+    for _, a in ipairs({ "--vad", "-vm", VAD }) do table.insert(args, a) end
+  end
   local task = hs.task.new(WHISPER, function(code, out, err)
     state.busy = false
     hideStatus()
@@ -98,7 +108,7 @@ local function transcribe()
     end
     local text = clean(out)
     if text ~= "" then typeText(text) else flash("Didn't hear anything", 1.5) end
-  end, { "-m", model, "-f", WAV, "-l", lang, "-nt", "-np" })
+  end, args)
   if not task or not task:start() then
     state.busy = false
     flash("Voicepad: speech engine is missing. Run the installer again.", 5)
