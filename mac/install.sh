@@ -101,7 +101,7 @@ if brew install ollama; then
     sleep 1
   done
   if "$BREW_BIN/ollama" pull "$AI_NAME"; then
-    if curl -fs http://127.0.0.1:11434/api/chat -d '{"model":"'"$AI_NAME"'","stream":false,"keep_alive":"30m","messages":[{"role":"user","content":"Say OK"}]}' | grep -q '"content"'; then
+    if curl -fs http://127.0.0.1:11434/api/chat -d '{"model":"'"$AI_NAME"'","stream":false,"keep_alive":"0","messages":[{"role":"user","content":"Say OK"}]}' | grep -q '"content"'; then
       AI_MODEL="$AI_NAME"
       echo "Writing helper: on"
     fi

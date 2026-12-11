@@ -205,7 +205,7 @@ local function askAI(system, examples, user, done)
     if not finished then finished = true; done(nil) end
   end)
   local body = hs.json.encode({
-    model = AI_MODEL, stream = false, keep_alive = "30m",
+    model = AI_MODEL, stream = false, keep_alive = "5m",
     options = { temperature = 0 },
     messages = (function()
       local m = { { role = "system", content = system } }
@@ -235,7 +235,7 @@ end
 -- Load the AI into memory while you are still talking, so it answers quickly.
 local function warmAI()
   if AI_MODEL == "" then return end
-  hs.http.asyncPost(AI_URL .. "/api/generate", hs.json.encode({ model = AI_MODEL, keep_alive = "30m" }),
+  hs.http.asyncPost(AI_URL .. "/api/generate", hs.json.encode({ model = AI_MODEL, keep_alive = "5m" }),
     { ["Content-Type"] = "application/json" }, function() end)
 end
 
