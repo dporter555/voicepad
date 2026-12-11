@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voicepad Dictate for Mac</title>
+<meta name="theme-color" content="#2b4bdb">
+<link rel="icon" href="icons/32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="pages.css">
+<style>
+  .cmd { display:block; font: 0.82rem/1.45 ui-monospace, Menlo, monospace; background: var(--bg); border: 1px solid var(--line, rgba(127,127,127,.3)); border-radius: 10px; padding: 12px; overflow-wrap: anywhere; user-select: all; margin: 10px 0; }
+  b.ui.path { white-space: normal; }
+  button.big-btn { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="col">
+  <a class="back" href="./">← Back to Voicepad</a>
+  <h1>Voicepad <span>Dictate for Mac</span></h1>
+  <p class="lede">Hold a key, talk, and let go. Your words are typed wherever your cursor is: email, Word, Messages, Slack, anywhere. Speech is turned into text on your Mac, so nothing is sent online.</p>
+
+  <div class="card">
+    <h2>Step 1: Copy this</h2>
+    <button class="big-btn" id="copy">Copy the install command</button>
+    <code class="cmd" id="cmd">/bin/bash -c "$(curl -fsSL https://dporter555.github.io/voicepad/mac/install.sh)"</code>
+  </div>
+
+  <ol class="steps">
+    <li><span>Open <b>Terminal</b>: press <b class="ui">⌘ Command + Space</b>, type <b>Terminal</b>, press <b class="ui">Return</b>.</span></li>
+    <li><span>Click in the Terminal window, press <b class="ui">⌘ Command + V</b> to paste, then press <b class="ui">Return</b>.</span></li>
+    <li><span>If it asks for your <b>password</b>, type your Mac login password and press <b class="ui">Return</b>. <b>You won't see it as you type. That's normal.</b> If it says "Press RETURN", press Return.</span></li>
+    <li><span>Wait about 10 minutes while it installs. It's done when you see <b>"Voicepad Dictate is installed!"</b></span></li>
+    <li><span>A pop-up asks about <b>Accessibility</b>. Click <b class="ui">Open System Settings</b> and turn on <b>Hammerspoon</b>. Then click the 🔨 hammer icon at the top of your screen and choose <b class="ui">Reload Config</b>.</span></li>
+    <li><span>When it asks about the <b>Microphone</b>, click <b class="ui">Allow</b>.</span></li>
+    <li class="use"><span><b>To use it:</b> click into any text box, <b>hold the Right Option key</b> (right of the space bar), talk, and let go.</span></li>
+  </ol>
+
+  <div class="card">
+    <h2>Using it</h2>
+    <ul class="tips">
+      <li>While you hold the key you'll see <b>"Listening…"</b>. When you let go it says <b>"Writing…"</b>, then your words appear.</li>
+      <li>Punctuation and capitals are added for you. Just talk normally.</li>
+      <li>Click the <b>🎙</b> icon in the menu bar at the top of the screen to <b>change the key</b>, pause dictation, or switch to another language.</li>
+      <li>It starts by itself when you turn on your Mac.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>If something isn't working</h2>
+    <ul class="tips">
+      <li><b>Nothing happens when I hold the key:</b> open <b class="ui path">System Settings → Privacy &amp; Security → Accessibility</b>, turn Hammerspoon off and on again, then choose <b class="ui">Reload Config</b> from the 🔨 menu.</li>
+      <li><b>"Couldn't use the microphone":</b> open <b class="ui path">System Settings → Privacy &amp; Security → Microphone</b> and turn on Hammerspoon.</li>
+      <li><b>Using the fn / Globe key:</b> first set <b class="ui path">System Settings → Keyboard → "Press 🌐 key to"</b> to <b>Do Nothing</b>.</li>
+      <li>Running the install command again is safe. It fixes most problems.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Removing it</h2>
+    <p>Quit Hammerspoon from the 🔨 menu and drag <b>Hammerspoon</b> from Applications to the Trash.</p>
+  </div>
+
+  <p class="small">It uses free, open-source tools: Homebrew, Hammerspoon, SoX and whisper.cpp. Voicepad Dictate doesn't collect or send anything.</p>
+</div>
+<script>
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    const text = document.getElementById("cmd").textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("cmd")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); }
+    e.target.textContent = "Copied! Now open Terminal ↓";
+  });
+</script>
+</body>
+</html>

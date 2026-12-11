@@ -11,6 +11,7 @@ It comes in three parts that share one reader:
 | **App** | Installable web app with your library, reader, player and talk-to-type. Works offline and appears in the phone's Share menu once installed. | `index.html`, `app.js`, `app.css`, `sw.js` |
 | **Browser extension** | Reads the page you're on, right on the page. Chrome, Edge, Brave. | `extension/` (download: `voicepad-extension.zip`) |
 | **Phone bookmark** | The same reader as a bookmark for iPhone Safari and Android Chrome. | `phone.html` (built from `phone.src.html`) |
+| **Mac dictation** | Hold a key, talk, let go: text is typed in any app. Runs on-device with whisper.cpp via Hammerspoon. | `mac.html`, `mac/install.sh`, `mac/voicepad.lua` |
 
 ## Features
 

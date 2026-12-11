@@ -1,5 +1,5 @@
 // Voicepad service worker: works offline and receives files and links shared from other apps.
-const VERSION = "96120af038";
+const VERSION = "36f7122238";
 const SHELL = "voicepad-shell-" + VERSION;
 const RUNTIME = "voicepad-runtime";
 const FILES = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "vendor/Readability.js", "icons/32.png", "icons/180.png", "icons/192.png", "icons/512.png"];
